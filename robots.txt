@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jarvis60712-crypto.github.io/stamp-workshop/sitemap.xml
