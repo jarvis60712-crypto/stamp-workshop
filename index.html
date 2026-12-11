@@ -365,6 +365,42 @@ button,input,select,textarea{font:inherit;color:inherit}
 .exd>div{max-width:min(560px,100%);gap:12px}
 .exd h2{margin:0;font-size:20px}
 .exd p{margin:0;line-height:1.7}
+/* 聲明區：一律白底，手機、平板、電腦都清楚 */
+.gbox,.exd>div,.cpd>div,.foot,.ribbon{color-scheme:light;--bg:#ffffff;--ink:#1a1f1c;--mut:#4a524d;--line:#d9dfdb;--panel:#ffffff;--chip:#f1f4f2;background:#ffffff;color:#1a1f1c}
+.ribbon{color:#b0101f;border-bottom:2px solid #c8102e;font-weight:700;display:block!important;text-align:center;line-height:1.6}
+.ribbon button{margin-left:8px;vertical-align:middle}
+.ribbon b{color:#b0101f}
+.ribbon button{background:#c8102e;color:#fff}
+.gbox .gscroll{background:#ffffff;border-color:#c9d2cc}
+.gbox .gscroll p,.cpd p,.exd p{color:#1a1f1c;font-size:16px;line-height:1.85}
+.gbox .gscroll h3,.cpd h3{font-size:17px}
+.gbox h2,.cpd h2,.exd h2{color:#0f4a33}
+.gsub{color:#4a524d!important}
+.nocp{background:#ffffff!important;color:#b0101f!important}
+.nocp small{color:#8a1f18!important}
+.cpg section{background:#ffffff!important}
+.cpg p,.cpn,.faq p{color:#1a1f1c}
+.cpn{color:#4a524d}
+.faq details,.guides a{background:#ffffff!important;color:#1a1f1c!important}
+.gck,.exd .ck{font-size:15.5px;line-height:1.6;color:#1a1f1c}
+.gck input,.exd .ck input{width:22px;height:22px;flex:none;accent-color:#0f4a33}
+@media(max-width:600px){
+  .gate{padding:0;place-items:stretch}
+  .gbox{max-height:100svh;height:100svh;border-radius:0;padding:14px 14px calc(12px + env(safe-area-inset-bottom))}
+  .gbox h2{font-size:20px}
+  .gbox .gscroll{padding:12px}
+  .nocp{font-size:17px;padding:10px 12px}
+  .nocp small{font-size:13px}
+  .exd>div,.cpd>div{max-height:100svh;border-radius:12px}
+  .dlg.exd,.dlg.cpd{padding:8px}
+  .foot{font-size:15.5px}
+  .cpg h2{font-size:18px}
+  .ribbon{font-size:13.5px;padding:8px 12px}
+}
+@media(min-width:601px) and (max-width:1024px){
+  .gbox{max-width:680px}
+  .gbox .gscroll p,.cpd p,.exd p{font-size:16.5px}
+}
 .cpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .cpg section{border:1.5px solid var(--line);border-left:5px solid var(--red);border-radius:10px;padding:12px 16px;background:var(--panel)}
 .cpg h2{margin:0 0 6px;font-size:17px;color:var(--red)}
@@ -391,6 +427,52 @@ button,input,select,textarea{font:inherit;color:inherit}
 .dlg img{max-width:100%;max-height:60svh;object-fit:contain;background:#0f4a33;border-radius:6px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#14201a;color:#fff;padding:10px 16px;border-radius:22px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
 .toast.on{opacity:1}
+@media(max-width:860px){.foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
+/* ===== 聲明區閱讀優化：白底、深色字、手機／平板／電腦皆清楚 ===== */
+.cpb{background:#ffffff!important;color:#c8102e!important;border:2px solid #c8102e!important;font-weight:800}
+.cpb:hover{background:#c8102e!important;color:#ffffff!important}
+.gbox,.exd>div,.cpd>div{background:#ffffff!important;color:#111111}
+.gbox .gscroll{background:#ffffff!important}
+.gbox .gscroll p,.cpd p,.exd p,.cpg p{color:#111111!important;font-size:16.5px;line-height:1.9}
+.gbox .gscroll h3,.cpd h3{font-size:18.5px;color:#b0101f;margin-top:12px}
+.gbox h2,.cpd h2,.exd h2{color:#0f4a33;font-size:23px;line-height:1.35}
+.gsub,.ghint{font-size:15.5px!important}
+.gsub{color:#333333!important}
+.gck,.exd .ck{font-size:16.5px!important;color:#111111!important;line-height:1.65}
+.nocp{background:#ffffff!important;font-size:20px;line-height:1.45}
+.nocp small{font-size:15px!important;line-height:1.6}
+.ribbon{background:#ffffff!important;font-size:15px}
+.foot{background:#ffffff!important;color:#111111;font-size:16px}
+.cpg h2{font-size:19px}
+.cpn{color:#333333!important;font-size:15.5px;line-height:1.85}
+.faq summary,.faq p{font-size:16px}
+.exd .up,.cpd .up{display:flex;flex-wrap:wrap;gap:10px;padding:0;background:transparent;border-radius:0;overflow:visible;max-height:none}
+.exd .nocp,.cpd .nocp{display:block;padding:12px 14px;border-radius:12px;overflow:visible;max-height:none}
+.exd .up .btn{flex:1 1 160px;min-height:50px;font-size:17px}
+.cpd .btn{min-height:48px;font-size:17px;padding:0 26px}
+@media(max-width:600px){
+  .gbox .gscroll p,.cpd p,.exd p,.cpg p{font-size:17px;line-height:1.95}
+  .gbox .gscroll h3,.cpd h3{font-size:19px}
+  .gbox h2,.cpd h2,.exd h2{font-size:21px}
+  .gbox .gscroll{padding:14px 12px}
+  .nocp{font-size:18.5px}
+  .gck,.exd .ck{font-size:16.5px!important}
+  .dlg.exd,.dlg.cpd{padding:0;place-items:stretch}
+  .exd>div,.cpd>div{max-width:none!important;width:100%;height:100svh;max-height:100svh!important;border-radius:0!important;padding:18px 16px 0!important;align-content:start;gap:14px!important}
+  .exd .up,.cpd .btn{position:sticky;bottom:0;background:#ffffff;padding:12px 0 calc(14px + env(safe-area-inset-bottom));box-shadow:0 -10px 14px -10px rgba(0,0,0,.18);z-index:1}
+  .cpd .btn{width:100%;justify-self:stretch;margin:6px 0 0;border-radius:12px}
+  .exd .up .btn{flex:1 1 100%}
+  .ribbon{font-size:14.5px;line-height:1.7}
+  .cpb{font-size:12.5px!important;padding:4px 10px!important}
+  .foot{font-size:16.5px}
+  .cpg section{padding:14px 14px}
+}
+@media(min-width:601px) and (max-width:1024px){
+  .gbox{max-width:720px}
+  .gbox .gscroll p,.cpd p,.exd p,.cpg p{font-size:17px}
+  .exd>div{max-width:620px!important}
+  .cpd>div{max-width:720px!important}
+}
 </style>
 <nav class="mnav" id="mnav" aria-label="編輯區塊"><button type="button" data-t="tpl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1.5"/><path d="M8 8h8M8 12h8"/></svg>造型</button><button type="button" data-t="shape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5"/><path d="M11 20l5-9 4 9z"/></svg>外形</button><button type="button" data-t="fmt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M9 5v14M15 5v14M3 12h18"/></svg>格式</button><button type="button" data-t="lay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11"/></svg>版面</button><button type="button" data-t="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>圖案</button><button type="button" data-t="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M12 6v13M9 19h6"/></svg>文字</button><button type="button" data-t="color"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h8"/></svg>色彩</button><button type="button" data-t="my"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>我的</button></nav>
 <footer class="foot">
