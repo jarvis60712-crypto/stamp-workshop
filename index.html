@@ -288,6 +288,22 @@ button,input,select,textarea{font:inherit;color:inherit}
       <h2><i>7</i>色彩與印製</h2>
       <div class="sw" id="swatch" aria-label="配色組合"></div>
       <div class="up" style="margin:8px 0 14px"><button class="btn o" id="bSwap" type="button">互換主色與輔色</button><button class="btn o" id="bRndC" type="button">隨機配色</button></div>
+      <div class="cmyk" id="cmyk">
+        <div class="cmh"><b>CMYK 色票</b><small>印刷四色（青 C、洋紅 M、黃 Y、黑 K），數值 0–100%</small></div>
+        <div class="cmt" id="cmT" role="tablist" aria-label="色票套用到">
+          <button type="button" data-k="ink" role="tab">主色</button><button type="button" data-k="acc" role="tab">輔色</button><button type="button" data-k="paper" role="tab">紙色</button><button type="button" data-k="pmC" role="tab">郵戳</button><button type="button" data-k="spC" role="tab">樣張字</button>
+        </div>
+        <div class="cmp"><i id="cmSw"></i><div><b id="cmTxt">C0 M0 Y0 K0</b><small id="cmHex">#000000</small><small id="cmTac"></small></div><button class="btn o" id="cmCopy" type="button">複製數值</button></div>
+        <div class="cms">
+          <label><span style="--c:#00a0e9">C</span><input id="cmC" type="range" min="0" max="100" step="1" aria-label="青 C"><input id="cmCn" type="number" min="0" max="100" step="1" inputmode="numeric" aria-label="青 C 數值"></label>
+          <label><span style="--c:#e4007f">M</span><input id="cmM" type="range" min="0" max="100" step="1" aria-label="洋紅 M"><input id="cmMn" type="number" min="0" max="100" step="1" inputmode="numeric" aria-label="洋紅 M 數值"></label>
+          <label><span style="--c:#ffe100">Y</span><input id="cmY" type="range" min="0" max="100" step="1" aria-label="黃 Y"><input id="cmYn" type="number" min="0" max="100" step="1" inputmode="numeric" aria-label="黃 Y 數值"></label>
+          <label><span style="--c:#231815">K</span><input id="cmK" type="range" min="0" max="100" step="1" aria-label="黑 K"><input id="cmKn" type="number" min="0" max="100" step="1" inputmode="numeric" aria-label="黑 K 數值"></label>
+        </div>
+        <div class="cml" id="cmLib"></div>
+        <div class="cmmy"><div class="cmh"><b>我的色票</b><button class="btn o" id="cmAdd" type="button">＋ 加入目前顏色</button></div><div class="cmg" id="cmMine"></div></div>
+        <p class="hint">螢幕上看到的是 CMYK 換算成 RGB 的近似色，實際印刷顏色會因紙張與印刷機而不同；送印時請以 CMYK 數值和印刷廠的色票本為準。</p>
+      </div>
       <div class="g2">
         <label class="f">主色（油墨）<input id="f-ink" type="color"></label>
         <label class="f">輔色<input id="f-acc" type="color"></label>
@@ -427,6 +443,39 @@ button,input,select,textarea{font:inherit;color:inherit}
 .dlg img{max-width:100%;max-height:60svh;object-fit:contain;background:#0f4a33;border-radius:6px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#14201a;color:#fff;padding:10px 16px;border-radius:22px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
 .toast.on{opacity:1}
+.cmyk{margin:4px 0 16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:grid;gap:12px}
+.cmh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.cmh b{font-size:16px}
+.cmh small{color:var(--mut);font-size:13px}
+.cmh .btn{margin-left:auto}
+.cmt{display:flex;flex-wrap:wrap;gap:6px}
+.cmt button{min-height:38px;padding:4px 14px;border-radius:19px;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-size:14.5px;color:var(--ink)}
+.cmt button.on{background:var(--al);border-color:var(--al);color:#fff;font-weight:700}
+.cmp{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cmp i{width:56px;height:56px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);flex:none}
+.cmp div{display:grid;gap:2px;min-width:0}
+.cmp b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;letter-spacing:.3px}
+.cmp small{color:var(--mut);font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.cmp small.warn{color:var(--red);font-weight:700;font-family:inherit}
+.cmp .btn{margin-left:auto}
+.cms{display:grid;gap:8px}
+.cms label{display:grid;grid-template-columns:26px minmax(0,1fr) 64px;align-items:center;gap:10px}
+.cms span{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--c);color:#fff;font-weight:800;font-size:14px;text-shadow:0 0 2px rgba(0,0,0,.5)}
+.cms input[type=range]{width:100%;margin:0}
+.cms input[type=number]{width:64px;text-align:center;min-height:38px}
+.cml{display:grid;gap:10px}
+.cml details{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.cml summary{cursor:pointer;font-weight:700;font-size:14.5px}
+.cmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:8px}
+.cmg button{display:grid;gap:3px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;text-align:left;color:var(--ink);position:relative}
+.cmg button i{display:block;height:34px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.cmg button b{font-size:12.5px;line-height:1.2}
+.cmg button small{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:var(--mut);line-height:1.3;word-break:normal}
+.cmg>p{grid-column:1/-1;margin:0}
+.cmg button:hover{border-color:var(--al)}
+.cmg button .x{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:11px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:22px;text-align:center;font-style:normal}
+.cmmy .hint{margin:0}
+@media(max-width:600px){.cmg{grid-template-columns:repeat(auto-fill,minmax(68px,1fr))}.cms label{grid-template-columns:26px minmax(0,1fr) 58px}.cms input[type=number]{width:58px}}
 @media(max-width:860px){.foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
 /* ===== 聲明區閱讀優化：白底、深色字、手機／平板／電腦皆清楚 ===== */
 .cpb{background:#ffffff!important;color:#c8102e!important;border:2px solid #c8102e!important;font-weight:800}
@@ -561,6 +610,7 @@ button,input,select,textarea{font:inherit;color:inherit}
       </div>
       <label class="ck"><input id="p-crop" type="checkbox">加上裁切線</label>
       <label class="ck"><input id="p-tile" type="checkbox">重複排滿整頁</label>
+      <label class="ck"><input id="p-cmyk" type="checkbox">頁面上方加印 CMYK 色票條（列出這份設計用到的顏色數值）</label>
       <label class="ck"><input id="p-cp" type="checkbox" checked>頁面底部印上著作權與使用聲明（與中華郵政無關、不具郵資效力）</label>
       <p class="pinfo" id="p-info"></p>
       <div class="pacts"><button class="btn" id="p-go" type="button">下載 PDF</button><button class="btn o" id="p-x" type="button">取消</button></div>
@@ -1336,7 +1386,7 @@ GEN.forEach((G,e)=>{const have=new Set(TP.filter(p=>p.e==e).map(p=>p.n)),E=ED[e]
     const n=`${DRN[dk]}${VN[v]||''}・${mo=='char'?'「'+ch+'」字':MN[mo]}（${pl[0]}）`;if(have.has(n))continue;have.add(n);need--;
     const or=(dk=='airmail'||(dk=='engrave'&&v!=1)||(dk=='fullbleed'&&v==2))?'l':'p',img=G.img[g%G.img.length];
     TP.push({e,n,ref:`${ERAS[e][0]}風格組合款：${DRN[dk]}版式配${mo=='char'?'字樣':MN[mo]}圖案，${pl[0]}配色`,d:dk,v,or,p:pl[1],k:pl[2],a:img=='mono'?pl[2]:pl[3],f:G.f[g%G.f.length],img,mo,ch,de:G.de[g%G.de.length],co:E.co,en:E.en,u:E.u,ns:E.ns,ys:E.ys,ov:'',sh:'',inv:false,gen:true})}});
-const DEF={cpOn:false,cpName:'',cpTx:'版權所有',noPerf:false,txo:{},lay:'',imgm:'',ori:'',font:'',tsc:1,tex:'none',texO:.18,pR:5,pG:2.75,bgc:'album',shadow:true,ib:0,ic:0,is:1,ih:0,irot:0,iflip:false,pmN:0,pmSel:0,pms:[],shape:'rect',title:'方寸之間',year:now.getFullYear(),edge:'perf',cancel:false,spec:false,imprint:'郵票工坊 設計印製',desc:'方寸之間，記錄一個時代。這份郵票由你親手設計，圖案、文字與面值都可以自由更換。',zoom:1,ox:0,oy:0,pmSt:'double',pmW:'auto',pmS:1,pmO:.86,pmR:-12,pmFs:1,pmX:0,pmY:0,pmT:'',pmM:'',pmB:'',pmC:'#1d2433',pmCU:false,spT:'樣張 SPECIMEN',spL:'line',spBx:'none',spF:'sans',spC:'#c8102e',spS:1,spO:.85,spR:-32,spLs:0,spX:0,spY:0};
+const DEF={cmyk:{},cmT:'ink',cpOn:false,cpName:'',cpTx:'版權所有',noPerf:false,txo:{},lay:'',imgm:'',ori:'',font:'',tsc:1,tex:'none',texO:.18,pR:5,pG:2.75,bgc:'album',shadow:true,ib:0,ic:0,is:1,ih:0,irot:0,iflip:false,pmN:0,pmSel:0,pms:[],shape:'rect',title:'方寸之間',year:now.getFullYear(),edge:'perf',cancel:false,spec:false,imprint:'郵票工坊 設計印製',desc:'方寸之間，記錄一個時代。這份郵票由你親手設計，圖案、文字與面值都可以自由更換。',zoom:1,ox:0,oy:0,pmSt:'double',pmW:'auto',pmS:1,pmO:.86,pmR:-12,pmFs:1,pmX:0,pmY:0,pmT:'',pmM:'',pmB:'',pmC:'#1d2433',pmCU:false,spT:'樣張 SPECIMEN',spL:'line',spBx:'none',spF:'sans',spC:'#c8102e',spS:1,spO:.85,spR:-32,spLs:0,spX:0,spY:0};
 function applyTpl(i){const p=TP[i];if(p.sh)S.f.shape=p.sh;Object.assign(S.f,{country:p.co,en:p.en,unit:p.u,ns:p.ns,denom:p.de,ys:p.ys,motif:p.mo,mchar:p.ch||'郵',ink:p.k,acc:p.a,paper:p.p})}
 function fieldsFor(i){const p=TP[i];return Object.assign({},DEF,{title:S.f.title||DEF.title,year:S.f.year||DEF.year},{country:p.co,en:p.en,unit:p.u,ns:p.ns,denom:p.de,ys:p.ys,motif:p.mo,mchar:p.ch||'郵',ink:p.k,acc:p.a,paper:p.p,zoom:1,ox:0,oy:0,shape:p.sh||'rect'})}
 
@@ -1900,7 +1950,7 @@ function pmLoad(){const P=PMi(S.f.pmSel||0);PMK.forEach(k=>S.f[k]=P[k])}
 function pmUI(){const N=pmN(),tot=Math.max(N,1),sel=Math.min(S.f.pmSel||0,tot-1);S.f.pmSel=sel;$('#f-pmN').value=N;
   $('#pmSel').innerHTML=Array.from({length:tot},(_,i)=>`<button type="button" role="tab" data-i="${i}" class="${i==sel?'on':''}" aria-selected="${i==sel}">郵戳 ${i+1}</button>`).join('');
   $('#pmHint').textContent=N?`共 ${N} 個郵戳，正在調整第 ${sel+1} 個。首日封、實寄封等格式本身的郵戳算第 1 個。`:'郵戳數量為 0：一般格式不蓋郵戳；首日封、實寄封等格式本身的郵戳仍可在「郵戳 1」調整。'}
-function sync(){pmLoad();FIDS.forEach(k=>{const el=$('#f-'+k);if(el){el.value=S.f[k]??'';if(el.type=='range')rv(el)}});$('#f-spec').checked=!!S.f.spec;$('#f-pmCU').checked=!!S.f.pmCU;$('#f-shadow').checked=S.f.shadow!==false;document.querySelectorAll('.perfOn').forEach(x=>x.checked=!S.f.noPerf);$('#f-cpOn').checked=!!S.f.cpOn;$('#f-iflip').checked=!!S.f.iflip;pmUI()}
+function sync(){pmLoad();FIDS.forEach(k=>{const el=$('#f-'+k);if(el){el.value=S.f[k]??'';if(el.type=='range')rv(el)}});$('#f-spec').checked=!!S.f.spec;$('#f-pmCU').checked=!!S.f.pmCU;if(typeof cmUI=='function')cmUI();$('#f-shadow').checked=S.f.shadow!==false;document.querySelectorAll('.perfOn').forEach(x=>x.checked=!S.f.noPerf);$('#f-cpOn').checked=!!S.f.cpOn;$('#f-iflip').checked=!!S.f.iflip;pmUI()}
 $('#f-lay').innerHTML='<option value="">依造型預設</option>'+[['cartouche',3],['medallion',4],['arch',3],['engrave',3],['revenue',3],['deco',3],['portrait',4],['artmuseum',2],['vertical',4],['zodiac',2],['fullbleed',3],['flat',3],['minimal',3],['card',1],['woodcut',2],['stripe',2],['airmail',2],['gold',2],['tablet',2],['papercut',1],['pixel',2],['polaroid',1],['ribbon',1],['poster',2]].map(([k,n])=>Array.from({length:n},(_,v)=>`<option value="${k}${v||''}">${DRN[k]}${VN[v]?'・'+VN[v]:''}</option>`).join('')).join('');
 $('#f-motif').innerHTML=Object.entries(MN).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 FIDS.forEach(k=>{const el=$('#f-'+k);if(!el)return;el.addEventListener('input',()=>{S.f[k]=el.value;if(k in PMD)PMi(S.f.pmSel||0)[k]=el.value;if(el.type=='range')rv(el);later()})});
@@ -1992,6 +2042,10 @@ $('#p-go').addEventListener('click',async()=>{if(!await ackExport('PDF 檔',fals
     if(PS.bg=='g'){doc.setFillColor(15,74,51);doc.rect(0,0,L.pw,L.ph,'F')}
     L.items.forEach(([x,y],i)=>doc.addImage(url,'PNG',x,y,L.dw,L.dh,'stamp',i?'NONE':'FAST'));
     if(PS.crop){doc.setDrawColor(PS.bg=='g'?255:0);doc.setLineWidth(.15);const c=4,gp=1.5;L.items.forEach(([x,y])=>{[[x,y],[x+L.dw,y],[x,y+L.dh],[x+L.dw,y+L.dh]].forEach(([a,b],k)=>{const sx=k%2?1:-1,sy=k>1?1:-1;doc.line(a+sx*gp,b,a+sx*(gp+c),b);doc.line(a,b+sy*gp,a,b+sy*(gp+c))})})}
+    if($('#p-cmyk').checked){const list=['ink','acc','paper'].concat(+S.f.pmN?['pmC']:[],S.f.spec?['spC']:[]),fpx=30,sq=44,gap=26,c3=document.createElement('canvas'),g3=c3.getContext('2d'),FN=`600 ${fpx}px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif`;g3.font=FN;
+      const items=list.map(k=>{const v=cmVals(k),t=`${CMKEYS[k]} ${cmStr(v)}`;return{h:cm2h(v),t,w:sq+10+g3.measureText(t).width}});c3.width=Math.ceil(items.reduce((a,b)=>a+b.w+gap,0));c3.height=sq+8;g3.font=FN;g3.textBaseline='middle';let x=0;
+      items.forEach(it=>{g3.fillStyle=it.h;g3.fillRect(x,4,sq,sq);g3.strokeStyle='#888';g3.lineWidth=1;g3.strokeRect(x+.5,4.5,sq-1,sq-1);g3.fillStyle=PS.bg=='g'?'#e8efe9':'#333333';g3.fillText(it.t,x+sq+10,4+sq/2);x+=it.w+gap});
+      const hmm=5,wmm=Math.min(L.pw-8,hmm*c3.width/c3.height),hh=wmm*c3.height/c3.width;doc.addImage(c3.toDataURL('image/png'),'PNG',(L.pw-wmm)/2,Math.max(2,Math.min(8,(+PS.m||10)/2)-hh/2),wmm,hh,'cmyk','FAST')}
     if($('#p-cp').checked){const t=cpLine(),fpx=40,c2=document.createElement('canvas'),g2=c2.getContext('2d');g2.font=`600 ${fpx}px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif`;c2.width=Math.ceil(g2.measureText(t).width)+20;c2.height=fpx+18;g2.font=`600 ${fpx}px 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif`;g2.fillStyle=PS.bg=='g'?'#e8efe9':'#555555';g2.textBaseline='middle';g2.fillText(t,10,c2.height/2);const hmm=2.6,wmm=Math.min(L.pw-8,hmm*c2.width/c2.height),hh=wmm*c2.height/c2.width;doc.addImage(c2.toDataURL('image/png'),'PNG',(L.pw-wmm)/2,L.ph-Math.max(2.5,Math.min(6,(+PS.m||10)/2))-hh/2,wmm,hh,'cp','FAST')}
     doc.setProperties({title:S.f.title||'郵票',creator:'郵票工坊',author:(S.f.cpOn&&S.f.cpName)||'',subject:cpLine()});const blob=doc.output('blob'),name=fname('pdf').replace('.pdf','-'+PAPER[PS.size][0].split(' ')[0]+'.pdf');
     const pk=Math.min(1,2400/Math.max(L.pw,L.ph)/(150/25.4)),pp=150/25.4*pk,pc=document.createElement('canvas');pc.width=Math.round(L.pw*pp);pc.height=Math.round(L.ph*pp);const pg=pc.getContext('2d');pg.fillStyle=PS.bg=='g'?'#0f4a33':'#ffffff';pg.fillRect(0,0,pc.width,pc.height);L.items.forEach(([x,y])=>pg.drawImage(cv,x*pp,y*pp,L.dw*pp,L.dh*pp));
@@ -2033,6 +2087,39 @@ if(!load()){S.tpl=0;S.era=0;S.fmt=Math.max(0,FM.findIndex(f=>f.n=='小全張'));
 const PALS=[['郵冊綠','#2f6b3b','#c0462a','#efe6cf'],['朱紅','#b3261e','#e8b64a','#fff6e8'],['靛藍','#1f3a68','#c8a040','#f2f0ea'],['墨黑','#1b1b1b','#c8102e','#f7f4ec'],['紫羅蘭','#5b3a7a','#e0a33a','#f4eef6'],['青瓷','#2f5d50','#7fb3a0','#eef4f0'],['琥珀','#7a4a1d','#e0a33a','#fbf3e6'],['海軍','#14324a','#4aa0c8','#ffffff'],['櫻花','#7a2a3a','#f26a8d','#fff5f7'],['森林','#1d4d2e','#89c08a','#f4f8f2'],['燙金','#e2c06a','#b8902e','#1c1a17'],['復古粉','#5a3a3a','#e8a0a0','#f7ece6'],['包浩斯','#1a1a1a','#e63b2e','#f4f1e8'],['瑞士紅','#e2001a','#ffffff','#ffffff'],['夜霓虹','#f6e9ff','#f26a8d','#141428'],['莫蘭迪','#4f5b62','#b8a89a','#ecebe6']];
 $('#swatch').innerHTML=PALS.map((p,i)=>`<button type="button" data-i="${i}" title="${p[0]}"><i><b style="background:${p[3]}"></b><b style="background:${p[1]}"></b><b style="background:${p[2]}"></b></i>${p[0]}</button>`).join('');
 $('#swatch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PALS[+b.dataset.i];Object.assign(S.f,{ink:p[1],acc:p[2],paper:p[3]});sync();render()});
+/* ---------- CMYK 色票系統 ---------- */
+const cm2h=([c,m,y,k])=>r2h([255*(1-c/100)*(1-k/100),255*(1-m/100)*(1-k/100),255*(1-y/100)*(1-k/100)]);
+const h2cm=h=>{const [r,g,b]=h2r(h).map(v=>v/255),k=1-Math.max(r,g,b);if(k>=1)return[0,0,0,100];return[(1-r-k)/(1-k),(1-g-k)/(1-k),(1-b-k)/(1-k),k].map(v=>Math.round(v*100))};
+const cmStr=a=>`C${a[0]} M${a[1]} Y${a[2]} K${a[3]}`;
+const CMLIB=[['印刷四色與疊印',[['青 C100',[100,0,0,0]],['洋紅 M100',[0,100,0,0]],['黃 Y100',[0,0,100,0]],['黑 K100',[0,0,0,100]],['紅（M+Y）',[0,100,100,0]],['綠（C+Y）',[100,0,100,0]],['藍紫（C+M）',[100,100,0,0]],['四色黑',[60,40,40,100]],['灰 K70',[0,0,0,70]],['灰 K40',[0,0,0,40]],['灰 K20',[0,0,0,20]],['灰 K8',[0,0,0,8]]]],
+['郵票經典色',[['大龍綠',[80,20,80,30]],['郵票朱紅',[0,90,85,5]],['群青',[95,75,0,10]],['赭石',[20,60,85,15]],['紫紅',[35,95,30,15]],['古銅金',[20,35,80,10]],['海軍藍',[100,80,20,30]],['墨綠',[85,40,75,40]],['橄欖',[45,30,90,25]],['棕褐',[30,60,80,40]],['雕刻藍',[90,60,10,20]],['印花紅',[10,100,90,10]]]],
+['中國傳統色',[['胭脂',[20,100,70,25]],['朱砂',[0,85,90,0]],['藤黃',[0,15,90,0]],['石青',[80,35,15,0]],['石綠',[60,0,45,0]],['黛藍',[85,65,40,30]],['月白',[15,3,5,0]],['檀香',[25,45,60,10]],['藕荷',[25,45,10,0]],['玄青',[80,75,60,75]],['秋香',[30,30,90,10]],['絳紫',[50,90,50,30]]]],
+['紙張色',[['純白',[0,0,0,0]],['米白',[2,4,12,0]],['象牙',[3,5,18,0]],['舊紙黃',[5,12,30,0]],['牛皮紙',[25,40,60,5]],['淺灰紙',[5,3,3,5]],['淡綠紙',[8,0,12,0]],['淡藍紙',[8,2,0,0]],['淡粉紙',[0,8,4,0]],['黑卡',[70,60,55,90]]]],
+['柔和與現代',[['薄荷',[40,0,30,0]],['天藍',[60,10,0,0]],['珊瑚',[0,60,50,0]],['薰衣草',[30,35,0,0]],['檸檬',[5,0,70,0]],['蜜桃',[0,35,40,0]],['霧藍',[45,20,10,5]],['灰綠',[40,20,40,10]],['焦糖',[15,55,85,5]],['莓果',[25,90,40,5]]]]];
+const CMKEYS={ink:'主色',acc:'輔色',paper:'紙色',pmC:'郵戳',spC:'樣張字'};
+function cmGet(k){if(k=='pmC')return PMi(S.f.pmSel||0).pmC||'#1d2433';return S.f[k]||(k=='spC'?'#c8102e':'#000000')}
+function cmVals(k){const h=cmGet(k),st=(S.f.cmyk||{})[k];return st&&st.h===h?st.v:h2cm(h)}
+function cmApply(k,v){const h=cm2h(v);S.f.cmyk=Object.assign({},S.f.cmyk||{},{[k]:{v:v.slice(),h}});
+  if(k=='pmC'){const P=PMi(S.f.pmSel||0);P.pmC=h;P.pmCU=true;S.f.pmC=h;S.f.pmCU=true}else S.f[k]=h;
+  const el=$('#f-'+k);if(el)el.value=h;if(k=='pmC')$('#f-pmCU').checked=true;cmUI();later()}
+function cmUI(){const k=S.f.cmT&&CMKEYS[S.f.cmT]?S.f.cmT:'ink',v=cmVals(k),h=cm2h(v),tac=v.reduce((a,b)=>a+b,0);
+  document.querySelectorAll('#cmT button').forEach(b=>{b.classList.toggle('on',b.dataset.k==k);b.setAttribute('aria-selected',b.dataset.k==k)});
+  $('#cmSw').style.background=h;$('#cmTxt').textContent=cmStr(v);$('#cmHex').textContent=`${CMKEYS[k]}　螢幕近似色 ${h.toUpperCase()}`;
+  const w=$('#cmTac');w.textContent=`總墨量 ${tac}%`+(tac>300?'（超過 300%，印刷可能不易乾、會透印，建議降低）':'');w.classList.toggle('warn',tac>300);
+  ['C','M','Y','K'].forEach((c,i)=>{const a=$('#cm'+c),n=$('#cm'+c+'n');if(document.activeElement!==a)a.value=v[i];if(document.activeElement!==n)n.value=v[i]})}
+function cmSw(n,v,del){return `<button type="button" data-v="${v.join(',')}" title="${esc(n)} ${cmStr(v)}"><i style="background:${cm2h(v)}"></i><b>${esc(n)}</b><small>${cmStr(v)}</small>${del!=null?`<em class="x" data-del="${del}" aria-label="刪除這個色票">×</em>`:''}</button>`}
+$('#cmLib').innerHTML=CMLIB.map(([t,a],i)=>`<details${i==1?' open':''}><summary>${esc(t)}（${a.length}）</summary><div class="cmg">${a.map(([n,v])=>cmSw(n,v)).join('')}</div></details>`).join('');
+const CMK='stampworks-cmyk-swatches',cmMine=()=>{try{return JSON.parse(localStorage.getItem(CMK)||'[]')}catch(_){return[]}};
+function cmMineUI(){const a=cmMine();$('#cmMine').innerHTML=a.length?a.map((s,i)=>cmSw(s.n,s.v,i)).join(''):'<p class="hint">還沒有自訂色票。調好顏色後按「加入目前顏色」。</p>'}
+cmMineUI();
+$('#cmT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.f.cmT=b.dataset.k;if(b.dataset.k=='pmC'&&!+S.f.pmN)toast('目前沒有郵戳，請先把「郵戳數量」設為 1 以上');cmUI()});
+['C','M','Y','K'].forEach((c,i)=>{const f=e=>{const k=S.f.cmT||'ink',v=cmVals(k).slice();v[i]=Math.max(0,Math.min(100,Math.round(+e.target.value||0)));cmApply(k,v)};$('#cm'+c).addEventListener('input',f);$('#cm'+c+'n').addEventListener('change',f)});
+const cmPick=e=>{const d=e.target.closest('[data-del]');if(d){e.stopPropagation();const a=cmMine();a.splice(+d.dataset.del,1);try{localStorage.setItem(CMK,JSON.stringify(a))}catch(_){}cmMineUI();toast('已刪除色票');return}
+  const b=e.target.closest('button[data-v]');if(!b)return;const k=S.f.cmT||'ink';cmApply(k,b.dataset.v.split(',').map(Number));toast(`${CMKEYS[k]}已套用 ${cmStr(b.dataset.v.split(','))}`)};
+$('#cmLib').addEventListener('click',cmPick);$('#cmMine').addEventListener('click',cmPick);
+$('#cmAdd').addEventListener('click',()=>{const k=S.f.cmT||'ink',v=cmVals(k),a=cmMine();const n=`${CMKEYS[k]} ${a.length+1}`;a.unshift({n,v});try{localStorage.setItem(CMK,JSON.stringify(a.slice(0,60)));toast('已加入我的色票')}catch(_){toast('瀏覽器空間不足，無法儲存')}cmMineUI()});
+$('#cmCopy').addEventListener('click',async()=>{const t=cmStr(cmVals(S.f.cmT||'ink'));try{await navigator.clipboard.writeText(t);toast('已複製 '+t)}catch(_){toast(t)}});
+['ink','acc','paper','spC'].forEach(k=>$('#f-'+k).addEventListener('input',()=>setTimeout(cmUI)));$('#f-pmC').addEventListener('input',()=>setTimeout(cmUI));
 $('#bSwap').addEventListener('click',()=>{[S.f.ink,S.f.acc]=[S.f.acc,S.f.ink];sync();render()});
 $('#bRndC').addEventListener('click',()=>{const h=Math.random()*360,hsl=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return r2h([f(0),f(8),f(4)].map(v=>v*255))};Object.assign(S.f,{ink:hsl(h,45+Math.random()*30,22+Math.random()*12),acc:hsl((h+150+Math.random()*60)%360,60+Math.random()*25,50+Math.random()*10),paper:hsl(h,25,94+Math.random()*4)});sync();render()});
 /* ---------- 復原／重做 ---------- */
